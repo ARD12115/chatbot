@@ -1,0 +1,29 @@
+# =============================================================================
+# NIM Professional Chatbot — Docker Compose
+#
+# Services:
+#   chatbot — FastAPI web server + static frontend (port 8000)
+#
+# Usage:
+#   cp .env.example .env   # then set NVIDIA_API_KEY
+#   docker compose up -d
+#   open http://localhost:8000
+# =============================================================================
+services:
+  chatbot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nim-chatbot
+    env_file:
+      - .env
+    environment:
+      - CHATBOT_DB=/app/data/chatbot.db
+    ports:
+      - "8000:8000"
+    volumes:
+      - nim_chatbot_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  nim_chatbot_data:
