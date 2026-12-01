@@ -247,7 +247,6 @@
     flex: 1;
     min-height: 0;
     padding-top: 72px;
-    padding-bottom: 120px;
     max-width: 900px;
     margin: 0 0 0 260px;
     width: 100%;
@@ -275,6 +274,7 @@
     flex-direction: column;
     gap: 1rem;
     min-height: 300px;
+    flex: 1;
   }
 
   .message-row {
@@ -416,8 +416,8 @@
   }
 
   .input-card {
-    position: fixed;
-    bottom: 0; left: 0; right: 0;
+    position: sticky;
+    bottom: 0;
     z-index: 45;
     padding: 1rem 1.25rem;
     background: rgba(11, 15, 25, 0.8);
@@ -553,31 +553,31 @@
       <span>Send a message to begin.</span>
     </div>
   </div>
+
+  <div class="input-card">
+    <div class="domain-pills" role="radiogroup" aria-label="Domain">
+      <button class="domain-btn active" data-domain="all" type="button" role="radio" aria-checked="true">All</button>
+      <button class="domain-btn" data-domain="health" type="button" role="radio" aria-checked="false">Health</button>
+      <button class="domain-btn" data-domain="edu" type="button" role="radio" aria-checked="false">Edu</button>
+      <button class="domain-btn" data-domain="eng" type="button" role="radio" aria-checked="false">Eng</button>
+    </div>
+
+    <form id="chat-form" class="form-row">
+      <textarea id="user-prompt" rows="1" aria-label="Your message" autoComplete="off" placeholder="Ask anything..." autofocus></textarea>
+      <button id="send-btn" class="send-btn" type="submit" aria-label="Send message">
+        <span class="material-symbols-outlined">arrow_upward</span>
+      </button>
+    </form>
+
+    <div class="input-footer">
+      <span id="char-count">0/8192</span>
+      <span id="rate-limit-hint" class="rate-hint hidden">
+        <span class="material-symbols-outlined" style="font-size:14px;">schedule</span>
+        Rate limited. Try again in <span id="retry-seconds">0</span>s.
+      </span>
+    </div>
+  </div>
 </main>
-
-<div class="input-card">
-  <div class="domain-pills" role="radiogroup" aria-label="Domain">
-    <button class="domain-btn active" data-domain="all" type="button" role="radio" aria-checked="true">All</button>
-    <button class="domain-btn" data-domain="health" type="button" role="radio" aria-checked="false">Health</button>
-    <button class="domain-btn" data-domain="edu" type="button" role="radio" aria-checked="false">Edu</button>
-    <button class="domain-btn" data-domain="eng" type="button" role="radio" aria-checked="false">Eng</button>
-  </div>
-
-  <form id="chat-form" class="form-row">
-    <textarea id="user-prompt" rows="1" aria-label="Your message" autoComplete="off" placeholder="Ask anything..." autofocus></textarea>
-    <button id="send-btn" class="send-btn" type="submit" aria-label="Send message">
-      <span class="material-symbols-outlined">arrow_upward</span>
-    </button>
-  </form>
-
-  <div class="input-footer">
-    <span id="char-count">0/8192</span>
-    <span id="rate-limit-hint" class="rate-hint hidden">
-      <span class="material-symbols-outlined" style="font-size:14px;">schedule</span>
-      Rate limited. Try again in <span id="retry-seconds">0</span>s.
-    </span>
-  </div>
-</div>
 
 <div id="toast" class="toast"></div>
 
