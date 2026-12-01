@@ -789,7 +789,7 @@
       el.classList.remove("active");
       el.setAttribute("aria-checked", "false");
     });
-    const el = document.querySelector(\`[data-session="${sid}"]\`);
+    const el = document.querySelector('[data-session="' + sid + '"]');
     if (el) {
       el.classList.add("active");
       el.setAttribute("aria-checked", "true");
@@ -800,7 +800,7 @@
     const empty = sessionListEl.querySelector(".sidebar-empty");
     if (empty) empty.remove();
     const item = document.createElement("button");
-    item.className = \`session-item \${isActive ? "active" : ""}\`;
+    item.className = "session-item " + (isActive ? "active" : "");
     item.dataset.session = sid;
     item.innerHTML = '<div class="session-icon"><span class="material-symbols-outlined">chat</span></div><span class="truncate">Session ' + sid.slice(0, 8) + '</span>';
     item.addEventListener("click", () => {
