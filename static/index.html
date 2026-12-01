@@ -547,6 +547,13 @@
     <p class="page-subtitle">Healthcare . Technology . Education</p>
   </div>
 
+  <div class="domain-pills" role="radiogroup" aria-label="Domain">
+    <button class="domain-btn active" data-domain="all" type="button" role="radio" aria-checked="true">All</button>
+    <button class="domain-btn" data-domain="health" type="button" role="radio" aria-checked="false">Health</button>
+    <button class="domain-btn" data-domain="edu" type="button" role="radio" aria-checked="false">Edu</button>
+    <button class="domain-btn" data-domain="eng" type="button" role="radio" aria-checked="false">Eng</button>
+  </div>
+
   <div id="messages">
     <div class="empty-state">
       <p>No conversation yet.</p>
@@ -555,15 +562,8 @@
   </div>
 
   <div class="input-card">
-    <div class="domain-pills" role="radiogroup" aria-label="Domain">
-      <button class="domain-btn active" data-domain="all" type="button" role="radio" aria-checked="true">All</button>
-      <button class="domain-btn" data-domain="health" type="button" role="radio" aria-checked="false">Health</button>
-      <button class="domain-btn" data-domain="edu" type="button" role="radio" aria-checked="false">Edu</button>
-      <button class="domain-btn" data-domain="eng" type="button" role="radio" aria-checked="false">Eng</button>
-    </div>
-
     <form id="chat-form" class="form-row">
-      <textarea id="user-prompt" rows="1" aria-label="Your message" autoComplete="off" placeholder="Ask anything..." autofocus></textarea>
+      <textarea id="user-prompt" rows="1" aria-label="Your message" autoComplete="off" placeholder="Describe what you need" autofocus></textarea>
       <button id="send-btn" class="send-btn" type="submit" aria-label="Send message">
         <span class="material-symbols-outlined">arrow_upward</span>
       </button>
