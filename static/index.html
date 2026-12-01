@@ -50,10 +50,8 @@
     overflow: hidden;
   }
 
-  ::-webkit-scrollbar { width: 8px; }
-  ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
-  ::-webkit-scrollbar-thumb:hover { background: #475569; }
+  ::-webkit-scrollbar { display: none; }
+  main, .sidebar-body { scrollbar-width: none; -ms-overflow-style: none; }
 
   .focus-ring:focus-visible {
     outline: 2px solid var(--accent);
@@ -284,8 +282,8 @@
     flex-direction: column;
     gap: 0.25rem;
   }
-  .message-row.user { align-items: flex-end; }
-  .message-row.assistant { align-items: flex-start; }
+  .message-row.user { align-items: flex-start; }
+  .message-row.assistant { align-items: flex-end; }
 
   .message-bubble {
     max-width: 72%;
@@ -428,6 +426,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
+    transition: opacity 0.3s ease, transform 0.3s ease;
   }
 
   .form-row {
@@ -542,7 +541,7 @@
   </div>
 </aside>
 
-<main class="flex-1">
+<main>
   <div class="page-header">
     <h1 class="page-title">Conversation</h1>
     <p class="page-subtitle">Healthcare . Technology . Education</p>
@@ -873,6 +872,22 @@
       }
     }
   });
+
+  const mainEl = document.querySelector("main");
+  let lastScrollTop = 0;
+  mainEl.addEventListener("scroll", () => {
+    const st = mainEl.scrollTop;
+    const atBottom = st + mainEl.clientHeight >= mainEl.scrollHeight - 20;
+    if (atBottom || st < lastScrollTop) {
+      inputCardEl.style.opacity = "1";
+      inputCardEl.style.transform = "none";
+    } else {
+      inputCardEl.style.opacity = "0.6";
+    }
+    lastScrollTop = st;
+  });
+
+  const inputCardEl = document.querySelector(".input-card");
 
   initSession();
 </script>
